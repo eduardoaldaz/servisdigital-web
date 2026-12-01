@@ -33,6 +33,7 @@ export function Footer() {
             </FooterLink>
           ))}
           <FooterLink href="/calculadora">Calculadora</FooterLink>
+          <FooterLink href="/guias/agentes-ia">Guía: agentes de IA</FooterLink>
           <FooterLink href="/contacto">Contacto</FooterLink>
         </FooterCol>
         <FooterCol title="Productos">

@@ -28,7 +28,7 @@ const jsonLd = {
   description: descripcion,
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
-  inLanguage: 'es-ES',
+  inLanguage: 'es',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
