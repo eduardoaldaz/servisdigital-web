@@ -22,7 +22,8 @@ const num = (s: string) => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 const fmt = (n: number, dec = 0) => n.toLocaleString('es-ES', { maximumFractionDigits: dec, minimumFractionDigits: dec, useGrouping: 'always' });
-const eur = (n: number) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
+/** Currency-neutral: visitors enter their hourly cost in their own currency. */
+const eur = (n: number) => n.toLocaleString('es', { maximumFractionDigits: 0, useGrouping: 'always' });
 
 export function Calculadora() {
   const [filas, setFilas] = useState<Fila[]>(EJEMPLO);
@@ -103,7 +104,7 @@ export function Calculadora() {
     } catch {}
   };
   const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Mi cálculo de tareas manuales')}&body=${encodeURIComponent(
-    resumen + '\n\nMe gustaría revisar con vosotros por dónde empezar.',
+    resumen + '\n\nMe gustaría revisar con ustedes por dónde empezar.',
   )}`;
 
   const max = calc.top?.horas || 1;
@@ -153,7 +154,7 @@ export function Calculadora() {
               <div className="mt-3 grid grid-cols-3 gap-2.5 sm:pl-9">
                 <Campo label="Veces al mes" value={f.veces} onChange={(v) => editar(f.id, 'veces', v)} />
                 <Campo label="Minutos/vez" value={f.minutos} onChange={(v) => editar(f.id, 'minutos', v)} />
-                <Campo label="Coste €/hora" value={f.coste} onChange={(v) => editar(f.id, 'coste', v)} placeholder="opcional" />
+                <Campo label="Coste por hora" value={f.coste} onChange={(v) => editar(f.id, 'coste', v)} placeholder="opcional" />
               </div>
             </li>
           ))}
@@ -165,7 +166,7 @@ export function Calculadora() {
         <details className="mt-8 rounded-xl border border-linea bg-superficie p-5 text-[15px] text-secundario">
           <summary className="cursor-pointer font-semibold text-primer">¿Cómo calculo el coste por hora?</summary>
           <p className="mt-3 leading-relaxed">
-            Coste total de la persona para la empresa (sueldo bruto más cargas sociales) dividido entre sus horas trabajadas al mes. Usa el de cada perfil, no una media. Si no lo
+            Coste total de la persona para la empresa (sueldo bruto más cargas sociales) dividido entre sus horas trabajadas al mes, en la moneda de tu país. Usa el de cada perfil, no una media. Si no lo
             tienes a mano, déjalo vacío: verás igualmente las horas.
           </p>
           <p className="mt-3 leading-relaxed">
